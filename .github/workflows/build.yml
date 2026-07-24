@@ -24,14 +24,13 @@ jobs:
         run: |
           pip install buildozer
 
+      - name: Accept Android licenses
+        run: |
+          yes | ~/.buildozer/android/platform/android-sdk/tools/bin/sdkmanager --licenses
+
       - name: Build APK
         run: |
           buildozer android debug
-        env:
-          ANDROIDSDK: /home/runner/.buildozer/android/platform/android-sdk
-          ANDROIDNDK: /home/runner/.buildozer/android/platform/android-ndk-r26c
-          ANDROIDAPI: 33
-          ANDROIDMINAPI: 24
 
       - name: Upload APK
         uses: actions/upload-artifact@v4
