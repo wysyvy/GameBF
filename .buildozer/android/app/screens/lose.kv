@@ -1,0 +1,98 @@
+<LoseScreen>:
+    name: "lose"
+    BoxLayout:
+        orientation: "vertical"
+        padding: dp(20)
+        spacing: dp(10)
+
+        canvas.before:
+            Color:
+                rgba: slateGray
+            Rectangle:
+                pos: self.pos
+                size: self.size
+
+        Widget:
+            size_hint_y: 0.05
+        
+        # Заголовок
+        Label:
+            id: lose_title
+            text: "Не успел("
+            font_size: "25sp"
+            size_hint_y: 0.12
+            color: tan
+            font_name: "fonts/HMPR.ttf"
+            bold: True
+            halign: "center"
+            valign: "middle"
+            text_size: self.width, None
+
+        Widget:
+            size_hint_y: 0.05
+        
+        # Кнопки
+        BoxLayout:
+            orientation: "vertical"
+            size_hint_y: 0.25
+            spacing: dp(12)
+            pos_hint: {"center_x": 0.5}
+            
+            Button:
+                text: "Далее"
+                font_size: "20sp"
+                size_hint_x: None
+                width: dp(220)
+                size_hint_y: None
+                height: dp(55)
+                pos_hint: {"center_x": 0.5}
+                background_normal: ""
+                background_down: ""
+                background_color: 0, 0, 0, 0
+                color: tan
+                font_name: "fonts/HMPR.ttf"
+                on_release: root.go_next()
+                
+                canvas.before:
+                    Color:
+                        rgba: spaceCadet
+                    RoundedRectangle:
+                        pos: self.pos
+                        size: self.size
+                        radius: [dp(30)]
+            
+            Button:
+                text: "ИГРЫ"
+                font_size: "20sp"
+                size_hint_x: None
+                width: dp(220)
+                size_hint_y: None
+                height: dp(55)
+                pos_hint: {"center_x": 0.5}
+                background_normal: ""
+                background_down: ""
+                background_color: 0, 0, 0, 0
+                color: tan
+                font_name: "fonts/HMPR.ttf"
+                on_release: root.go_to_levels()
+                
+                canvas.before:
+                    Color:
+                        rgba: caputMortuum
+                    RoundedRectangle:
+                        pos: self.pos
+                        size: self.size
+                        radius: [dp(30)]
+
+        Widget:
+            size_hint_y: 0.05
+        
+        # Картинка (в самом низу)
+        Image:
+            id: lose_image
+            source: ""
+            size_hint: None, None
+            size: dp(300), dp(300)
+            pos_hint: {"center_x": 0.5, "y": 0}  # y: 0 прижимает к низу
+            allow_stretch: True
+            keep_ratio: True

@@ -1,0 +1,45 @@
+#:kivy 2.0
+#:set spaceCadet (37/255, 52/255, 79/255, 1)
+#:set slateGray (97/255, 120/255, 145/255, 1)
+#:set tan (213/255, 184/255, 147/255, 1)
+#:set coffee (111/255, 77/255, 56/255, 1)
+#:set caputMortuum (99/255, 32/255, 36/255, 1)
+
+#:include screens/mainMenu.kv
+#:include screens/lose.kv
+#:include screens/win.kv 
+#:include screens/final_win.kv
+#:include screens/final_lose.kv
+#:include screens/levels.kv
+#:include screens/rules.kv
+#:include screens/puzzle.kv
+#:include screens/rulesQuiz.kv
+#:include screens/quiz.kv
+#:include screens/rulesRunner.kv
+#:include screens/runner.kv
+#:include screens/rulesMemory.kv
+#:include screens/memory.kv
+#:include screens/rulesCatch.kv
+#:include screens/catch.kv
+#:include screens/rulesPuzzle2.kv
+#:include screens/puzzle2.kv
+
+GameManager:
+  MainMenu:
+  LevelsScreen:          # <-- ЭТО ДОЛЖНО БЫТЬ
+  LoseScreen:
+  WinScreen:
+  FinalWinScreen:
+  FinalLoseScreen:  
+  RulesScreen:
+  PuzzleScreen:
+  RulesQuizScreen:
+  QuizScreen:
+  RulesRunnerScreen:
+  RunnerScreen:
+  RulesMemoryScreen:
+  MemoryScreen:
+  RulesCatchScreen:
+  CatchScreen:
+  RulesPuzzle2Screen:
+  Puzzle2Screen:

@@ -1,0 +1,60 @@
+<RunnerScreen>:
+    name: "runner"
+    FloatLayout:
+        canvas.before:
+            Color:
+                rgba: slateGray
+            Rectangle:
+                pos: self.pos
+                size: self.size
+        
+        Label:
+            id: score_label
+            text: "Баллы: 0"
+            font_size: "16sp"
+            size_hint: None, None
+            size: dp(150), dp(30)
+            pos_hint: {"right": 0.98, "top": 0.98}
+            color: tan
+            font_name: "fonts/HMPR.ttf"
+            halign: "right"
+        
+        Label:
+            id: timer_label
+            text: "Время: 60с"
+            font_size: "18sp"
+            size_hint: None, None
+            size: dp(180), dp(30)
+            pos_hint: {"center_x": 0.5, "top": 0.90}
+            color: tan
+            font_name: "fonts/HMPR.ttf"
+            halign: "center"
+        
+        FloatLayout:
+            id: game_area
+            size_hint: 1, 0.78
+            pos_hint: {"x": 0, "y": 0.08}
+        
+        Button:
+            id: action_button
+            text: ""
+            font_size: "16sp"
+            size_hint: None, None
+            size: dp(160), dp(45)
+            pos_hint: {"center_x": 0.5, "y": 0.04}
+            background_normal: ""
+            background_down: ""
+            background_color: 0, 0, 0, 0
+            color: tan
+            font_name: "fonts/HMPR.ttf"
+            opacity: 0
+            disabled: True
+            on_release: root.button_pressed()
+            
+            canvas.before:
+                Color:
+                    rgba: caputMortuum
+                RoundedRectangle:
+                    pos: self.pos
+                    size: self.size
+                    radius: [dp(25)]

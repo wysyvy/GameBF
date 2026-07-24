@@ -1,0 +1,86 @@
+<FinalLoseScreen>:
+    name: "final_lose"
+    BoxLayout:
+        orientation: "vertical"
+        padding: dp(20)
+        spacing: dp(10)
+
+        canvas.before:
+            Color:
+                rgba: slateGray
+            Rectangle:
+                pos: self.pos
+                size: self.size
+
+        Widget:
+            size_hint_y: 0.05
+        
+        Label:
+            id: final_title
+            text: root.final_title
+            font_size: "24sp"
+            size_hint_y: 0.12
+            color: tan
+            font_name: "fonts/HMPR.ttf"
+            bold: True
+            halign: "center"
+            valign: "middle"
+            text_size: self.width, None
+
+        # Отступ между заголовком и текстом
+        Widget:
+            size_hint_y: 0.04
+        
+        Label:
+            id: final_text
+            text: root.final_text
+            font_size: "15sp"
+            size_hint_y: 0.20
+            color: tan
+            font_name: "fonts/HMPR.ttf"
+            bold: True
+            halign: "center"
+            valign: "middle"
+            text_size: self.width, None
+
+        # Отступ перед картинкой
+        Widget:
+            size_hint_y: 0.06
+        
+        Image:
+            id: final_image
+            source: "images/final_lose.png"
+            size_hint: None, None
+            size: dp(230), dp(230)
+            pos_hint: {"center_x": 0.5}
+            allow_stretch: True
+            keep_ratio: True
+            opacity: 1
+
+        # Отступ перед кнопкой
+        Widget:
+            size_hint_y: 0.01
+        
+        Button:
+            text: "ИГРЫ"
+            font_size: "20sp"
+            size_hint_x: None
+            width: dp(200)
+            size_hint_y: None
+            height: dp(55)
+            pos_hint: {"center_x": 0.5}
+            background_normal: ""
+            background_down: ""
+            background_color: 0, 0, 0, 0
+            color: tan
+            font_name: "fonts/HMPR.ttf"
+            on_release: root.go_to_levels()
+            
+            canvas.before:
+                Color:
+                    rgba: caputMortuum
+                RoundedRectangle:
+                    pos: self.pos
+                    size: self.size
+                    radius: [dp(30)]
+

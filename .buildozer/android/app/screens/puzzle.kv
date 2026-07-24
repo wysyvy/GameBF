@@ -1,0 +1,99 @@
+<PuzzleScreen>:
+    name: "puzzle"
+    BoxLayout:
+        orientation: "vertical"
+        padding: dp(20)
+        
+        canvas.before:
+            Color:
+                rgba: slateGray
+            Rectangle:
+                pos: self.pos
+                size: self.size
+        
+        Widget:
+            size_hint_y: 0.02
+        
+        Label:
+            id: score_label
+            text: "Баллы: 0"
+            font_size: "16sp"
+            size_hint_y: 0.06
+            color: tan
+            font_name: "fonts/HMPR.ttf"
+            halign: "right"
+            text_size: self.width - dp(20), None
+        
+        Label:
+            text: "СОБЕРИ ПАЗЛ"
+            font_size: "28sp"
+            size_hint_y: 0.08
+            color: tan
+            font_name: "fonts/HMPR.ttf"
+            bold: True
+        
+        Widget:
+            size_hint_y: 0.01
+
+        Label:
+            id: timer_label
+            text: "Время: 60с"
+            font_size: "20sp"
+            size_hint_y: 0.06
+            color: tan
+            font_name: "fonts/HMPR.ttf"
+        
+        Label:
+            id: status_label
+            text: "Собери пазл!"
+            font_size: "14sp"
+            size_hint_y: 0.05
+            color: tan
+            font_name: "fonts/HMPR.ttf"
+            halign: "center"
+            valign: "middle"      # Вертикальное выравнивание по центру
+            text_size: self.width, None  # Перенос по словам, высота автоматическая
+
+        Widget:
+            size_hint_y: 0.03
+        
+        FloatLayout:
+            id: puzzle_board
+            size_hint_y: 0.65
+            canvas.before:
+                Color:
+                    rgba: spaceCadet
+                RoundedRectangle:
+                    pos: self.pos
+                    size: self.size
+                    radius: [dp(20)]
+        
+        Widget:
+            size_hint_y: 0.03
+            
+        Button:
+            id: action_button
+            text: ""
+            font_size: "18sp"
+            size_hint_x: None
+            width: dp(180)
+            size_hint_y: None
+            height: dp(45)
+            pos_hint: {"center_x": 0.5}
+            background_normal: ""
+            background_down: ""
+            background_color: 0, 0, 0, 0
+            color: tan
+            font_name: "fonts/HMPR.ttf"
+            on_release: root.button_pressed()
+            
+            canvas.before:
+                Color:
+                    rgba: caputMortuum
+                RoundedRectangle:
+                    pos: self.pos
+                    size: self.size
+                    radius: [dp(25)]
+        
+        Widget:
+            size_hint_y: 0.05

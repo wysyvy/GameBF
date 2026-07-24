@@ -1,0 +1,121 @@
+<MemoryScreen>:
+    name: "memory"
+    BoxLayout:
+        orientation: "vertical"
+        padding: dp(10)
+
+        canvas.before:
+            Color:
+                rgba: slateGray
+            Rectangle:
+                pos: self.pos
+                size: self.size
+
+        # --- ШАПКА ---
+        BoxLayout:
+            size_hint_y: 0.07
+            spacing: dp(8)
+            padding_top: dp(4)
+
+            # Кнопка «Уровни»
+            Button:
+                text: "ИГРЫ"
+                font_size: "15sp"
+                size_hint_x: None
+                width: dp(110)           # чуть шире, чтобы рамка смотрелась гармонично
+                size_hint_y: None
+                height: dp(36)
+                background_normal: ""
+                background_down: ""
+                background_color: 0, 0, 0, 0
+                color: tan
+                font_name: "fonts/HMPR.ttf"
+                halign: "center"
+                valign: "middle"
+                padding: dp(14), dp(6)   # ← ГЛАВНОЕ: боковые отступы увеличены (было 6)
+                on_release: root.go_to_levels()
+
+                canvas.before:
+                    Color:
+                        rgba: caputMortuum
+                    RoundedRectangle:
+                        pos: self.pos
+                        size: self.size
+                        radius: [dp(20)]
+
+            Widget:
+                size_hint_x: 1
+
+            Label:
+                id: score_label
+                text: "Баллы: 0"
+                font_size: "16sp"
+                size_hint_x: None
+                width: dp(140)
+                color: tan
+                font_name: "fonts/HMPR.ttf"
+                halign: "right"
+                valign: "middle"
+                text_size: self.width, None
+        # -----------------------------
+
+
+        Label:
+            text: "НАЙДИ ПАРУ"
+            font_size: "24sp"
+            size_hint_y: 0.08
+            color: tan
+            font_name: "fonts/HMPR.ttf"
+            bold: True
+
+        Label:
+            id: status_label
+            text: "Найди все пары!"
+            font_size: "14sp"
+            size_hint_y: 0.05
+            color: tan
+            font_name: "fonts/HMPR.ttf"
+            halign: "center"
+
+        Widget:
+            size_hint_y: 0.05
+
+        GridLayout:
+            id: card_grid
+            cols: 4
+            rows: 5
+            size_hint_y: 0.85
+            spacing: dp(3)
+            row_default_height: dp(95)
+            row_force_default: True
+
+        Widget:
+            size_hint_y: 0.03
+
+        Button:
+            id: action_button
+            text: ""
+            font_size: "18sp"
+            size_hint_x: None
+            width: dp(180)
+            size_hint_y: None
+            height: dp(50)
+            pos_hint: {"center_x": 0.5}
+            background_normal: ""
+            background_down: ""
+            background_color: 0, 0, 0, 0
+            color: tan
+            font_name: "fonts/HMPR.ttf"
+            opacity: 0
+            disabled: True
+            on_release: root.button_pressed()
+
+            canvas.before:
+                Color:
+                    rgba: caputMortuum
+                RoundedRectangle:
+                    pos: self.pos
+                    size: self.size
+                    radius: [dp(25)]
+
+        

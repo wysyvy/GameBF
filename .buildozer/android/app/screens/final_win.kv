@@ -1,0 +1,85 @@
+<FinalWinScreen>:
+    name: "final_win"
+    BoxLayout:
+        orientation: "vertical"
+        padding: dp(20)
+        spacing: dp(10)
+
+        canvas.before:
+            Color:
+                rgba: slateGray
+            Rectangle:
+                pos: self.pos
+                size: self.size
+
+
+        
+        # Заголовок
+        Label:
+            id: final_title
+            text: "УРА! УРА! УРА!"
+            font_size: "25sp"
+            size_hint_y: 0.12
+            color: tan
+            font_name: "fonts/HMPR.ttf"
+            bold: True
+            halign: "center"
+            valign: "middle"
+            text_size: self.width, None
+
+        Widget:
+            size_hint_y: 0.03
+        
+        # Текст
+        Label:
+            id: final_text
+            text: "Ты набрал нужное количество баллов!\n\nА теперь пришло время\nполучить свой приз!)"
+            font_size: "15sp"
+            size_hint_y: 0.20
+            color: tan
+            font_name: "fonts/HMPR.ttf"
+            bold: True
+            halign: "center"
+            valign: "middle"
+            text_size: self.width, None
+
+        Widget:
+            size_hint_y: 0.03
+        
+        # Картинка (в самом низу, прижата к низу)
+        Image:
+            id: final_image
+            source: "images/final_win.png"
+            size_hint: None, None
+            size: dp(350), dp(350)
+            pos_hint: {"center_x": 0.5, "y": 0}
+            allow_stretch: True
+            keep_ratio: True
+            opacity: 1
+
+        Widget:
+            size_hint_y: 0.03
+        
+        # Кнопка "Меню"
+        Button:
+            text: "МЕНЮ"
+            font_size: "20sp"
+            size_hint_x: None
+            width: dp(220)
+            size_hint_y: None
+            height: dp(55)
+            pos_hint: {"center_x": 0.5}
+            background_normal: ""
+            background_down: ""
+            background_color: 0, 0, 0, 0
+            color: tan
+            font_name: "fonts/HMPR.ttf"
+            on_release: root.go_to_main()
+            
+            canvas.before:
+                Color:
+                    rgba: caputMortuum
+                RoundedRectangle:
+                    pos: self.pos
+                    size: self.size
+                    radius: [dp(30)]

@@ -1,0 +1,290 @@
+<LevelsScreen>:
+    name: "levels"
+    BoxLayout:
+        orientation: "vertical"
+        padding: dp(20)
+        spacing: dp(8)
+
+        canvas.before:
+            Color:
+                rgba: 97/255, 120/255, 145/255, 1
+            Rectangle:
+                pos: self.pos
+                size: self.size
+
+        Widget:
+            size_hint_y: 0.02
+
+        Label:
+            text: "ВЫБЕРИ УРОВЕНЬ"
+            font_size: "22sp"
+            size_hint_y: 0.06
+            color: 213/255, 184/255, 147/255, 1
+            font_name: "fonts/HMPR.ttf"
+            bold: True
+            halign: "center"
+            text_size: self.width - dp(40), None
+        
+        Widget:
+            size_hint_y: 0.02
+
+        Label:
+            id: score_label
+            text: "Баллы: 0"
+            font_size: "16sp"
+            size_hint_y: 0.05
+            color: 213/255, 184/255, 147/255, 1
+            font_name: "fonts/HMPR.ttf"
+            halign: "center"
+            text_size: self.width - dp(40), None
+
+        Widget:
+            size_hint_y: 0.01
+
+        GridLayout:
+            cols: 1
+            spacing: dp(10)
+            padding: dp(8)
+            size_hint_y: 0.78
+            
+            # 1. ПАЗЛ
+            BoxLayout:
+                size_hint_y: None
+                height: dp(60)
+                spacing: dp(10)
+                
+                Button:
+                    id: btn_puzzle  # <-- ДОБАВЛЕН id
+                    text: "ПАЗЛ"
+                    font_size: "15sp"
+                    size_hint_x: 0.55
+                    size_hint_y: 1
+                    background_normal: ""
+                    background_down: ""
+                    background_color: 0, 0, 0, 0
+                    color: 213/255, 184/255, 147/255, 1
+                    font_name: "fonts/HMPR.ttf"
+                    on_release: root.go_to_game("puzzle")
+                    disabled: True
+                    opacity: 0.5
+                    
+                    canvas.before:
+                        Color:
+                            rgba: 37/255, 52/255, 79/255, 1
+                        RoundedRectangle:
+                            pos: self.pos
+                            size: self.size
+                            radius: [dp(12)]
+                
+                Image:
+                    source: "images/game1.png"
+                    size_hint_x: 0.45
+                    size_hint_y: 1
+                    allow_stretch: True
+                    keep_ratio: True
+            
+            # 2. ВИКТОРИНА
+            BoxLayout:
+                size_hint_y: None
+                height: dp(60)
+                spacing: dp(10)
+                
+                Image:
+                    source: "images/game2.png"
+                    size_hint_x: 0.45
+                    size_hint_y: 1
+                    allow_stretch: True
+                    keep_ratio: True
+                
+                Button:
+                    id: btn_quiz  # <-- ДОБАВЛЕН id
+                    text: "ВИКТОРИНА"
+                    font_size: "15sp"
+                    size_hint_x: 0.55
+                    size_hint_y: 1
+                    background_normal: ""
+                    background_down: ""
+                    background_color: 0, 0, 0, 0
+                    color: 213/255, 184/255, 147/255, 1
+                    font_name: "fonts/HMPR.ttf"
+                    on_release: root.go_to_game("quiz")
+                    disabled: True
+                    opacity: 0.5
+                    
+                    canvas.before:
+                        Color:
+                            rgba: 37/255, 52/255, 79/255, 1
+                        RoundedRectangle:
+                            pos: self.pos
+                            size: self.size
+                            radius: [dp(12)]
+            
+            # 3. БЕГАЛКА
+            BoxLayout:
+                size_hint_y: None
+                height: dp(60)
+                spacing: dp(10)
+                
+                Button:
+                    id: btn_runner  # <-- ДОБАВЛЕН id
+                    text: "БЕГАЛКА"
+                    font_size: "15sp"
+                    size_hint_x: 0.55
+                    size_hint_y: 1
+                    background_normal: ""
+                    background_down: ""
+                    background_color: 0, 0, 0, 0
+                    color: 213/255, 184/255, 147/255, 1
+                    font_name: "fonts/HMPR.ttf"
+                    on_release: root.go_to_game("runner")
+                    disabled: True
+                    opacity: 0.5
+                    
+                    canvas.before:
+                        Color:
+                            rgba: 37/255, 52/255, 79/255, 1
+                        RoundedRectangle:
+                            pos: self.pos
+                            size: self.size
+                            radius: [dp(12)]
+                
+                Image:
+                    source: "images/game3.png"
+                    size_hint_x: 0.45
+                    size_hint_y: 1
+                    allow_stretch: True
+                    keep_ratio: True
+            
+            # 4. МЕМОРИ
+            BoxLayout:
+                size_hint_y: None
+                height: dp(60)
+                spacing: dp(10)
+                
+                Image:
+                    source: "images/game4.png"
+                    size_hint_x: 0.45
+                    size_hint_y: 1
+                    allow_stretch: True
+                    keep_ratio: True
+                
+                Button:
+                    id: btn_memory  # <-- ДОБАВЛЕН id
+                    text: "МЕМОРИ"
+                    font_size: "15sp"
+                    size_hint_x: 0.55
+                    size_hint_y: 1
+                    background_normal: ""
+                    background_down: ""
+                    background_color: 0, 0, 0, 0
+                    color: 213/255, 184/255, 147/255, 1
+                    font_name: "fonts/HMPR.ttf"
+                    on_release: root.go_to_game("memory")
+                    disabled: True
+                    opacity: 0.5
+                    
+                    canvas.before:
+                        Color:
+                            rgba: 37/255, 52/255, 79/255, 1
+                        RoundedRectangle:
+                            pos: self.pos
+                            size: self.size
+                            radius: [dp(12)]
+            
+            # 5. ЛОВИЛКА
+            BoxLayout:
+                size_hint_y: None
+                height: dp(60)
+                spacing: dp(10)
+                
+                Button:
+                    id: btn_catch  # <-- ДОБАВЛЕН id
+                    text: "ЛОВИЛКА"
+                    font_size: "15sp"
+                    size_hint_x: 0.55
+                    size_hint_y: 1
+                    background_normal: ""
+                    background_down: ""
+                    background_color: 0, 0, 0, 0
+                    color: 213/255, 184/255, 147/255, 1
+                    font_name: "fonts/HMPR.ttf"
+                    on_release: root.go_to_game("catch")
+                    disabled: True
+                    opacity: 0.5
+                    
+                    canvas.before:
+                        Color:
+                            rgba: 37/255, 52/255, 79/255, 1
+                        RoundedRectangle:
+                            pos: self.pos
+                            size: self.size
+                            radius: [dp(12)]
+                
+                Image:
+                    source: "images/game5.png"
+                    size_hint_x: 0.45
+                    size_hint_y: 1
+                    allow_stretch: True
+                    keep_ratio: True
+            
+            # 6. ПАЗЛ 2
+            BoxLayout:
+                size_hint_y: None
+                height: dp(60)
+                spacing: dp(10)
+                
+                Image:
+                    source: "images/game6.png"
+                    size_hint_x: 0.45
+                    size_hint_y: 1
+                    allow_stretch: True
+                    keep_ratio: True
+                
+                Button:
+                    id: btn_puzzle2  # <-- ДОБАВЛЕН id
+                    text: "ПАЗЛ 2"
+                    font_size: "15sp"
+                    size_hint_x: 0.55
+                    size_hint_y: 1
+                    background_normal: ""
+                    background_down: ""
+                    background_color: 0, 0, 0, 0
+                    color: 213/255, 184/255, 147/255, 1
+                    font_name: "fonts/HMPR.ttf"
+                    on_release: root.go_to_game("puzzle2")
+                    disabled: True
+                    opacity: 0.5
+                    
+                    canvas.before:
+                        Color:
+                            rgba: 37/255, 52/255, 79/255, 1
+                        RoundedRectangle:
+                            pos: self.pos
+                            size: self.size
+                            radius: [dp(12)]
+
+        Widget:
+            size_hint_y: 0.04
+
+        Button:
+            text: "В МЕНЮ"
+            font_size: "16sp"
+            size_hint_x: None
+            width: dp(150)
+            size_hint_y: None
+            height: dp(45)
+            pos_hint: {"center_x": 0.5}
+            background_normal: ""
+            background_down: ""
+            background_color: 0, 0, 0, 0
+            color: 213/255, 184/255, 147/255, 1
+            font_name: "fonts/HMPR.ttf"
+            on_release: root.go_back()
+            
+            canvas.before:
+                Color:
+                    rgba: 99/255, 32/255, 36/255, 1
+                RoundedRectangle:
+                    pos: self.pos
+                    size: self.size
+                    radius: [dp(20)]

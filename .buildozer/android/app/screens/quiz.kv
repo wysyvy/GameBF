@@ -1,0 +1,204 @@
+<QuizScreen>:
+    name: "quiz"
+    BoxLayout:
+        orientation: "vertical"
+        padding: dp(20)
+        
+        canvas.before:
+            Color:
+                rgba: slateGray
+            Rectangle:
+                pos: self.pos
+                size: self.size
+        
+        Widget:
+            size_hint_y: 0.02
+        
+        Label:
+            id: score_label
+            text: "Баллы: 0"
+            font_size: "16sp"
+            size_hint_y: 0.06
+            color: tan
+            font_name: "fonts/HMPR.ttf"
+            halign: "right"
+            text_size: self.width - dp(20), None
+        
+        Label:
+            text: "ВИКТОРИНА"
+            font_size: "28sp"
+            size_hint_y: 0.1
+            color: tan
+            font_name: "fonts/HMPR.ttf"
+            bold: True
+        
+        Widget:
+            size_hint_y: 0.03
+        
+        Label:
+            id: question_label
+            text: "Вопрос появится здесь"
+            font_size: "18sp"
+            size_hint_y: 0.1
+            color: tan
+            font_name: "fonts/HMPR.ttf"
+            halign: "center"
+            valign: "middle"
+            text_size: self.width - dp(30), None
+        
+        Label:
+            id: status_label
+            text: ""
+            font_size: "14sp"
+            size_hint_y: 0.08
+            color: tan
+            font_name: "fonts/HMPR.ttf"
+            halign: "center"
+        
+        AnchorLayout:
+            size_hint_y: 0.1
+            
+            Button:
+                id: btn1
+                text: ""
+                font_size: "16sp"
+                size_hint_x: None
+                width: dp(300)
+                size_hint_y: None
+                height: dp(50)
+                background_normal: ""
+                background_down: ""
+                background_color: 0, 0, 0, 0
+                color: tan
+                font_name: "fonts/HMPR.ttf"
+                on_release: root.check_answer(0)
+                
+                canvas.before:
+                    Color:
+                        rgba: spaceCadet
+                    RoundedRectangle:
+                        pos: self.pos
+                        size: self.size
+                        radius: [dp(15)]
+
+        AnchorLayout:
+            size_hint_y: 0.1
+            
+            Button:
+                id: btn2
+                text: ""
+                font_size: "16sp"
+                size_hint_x: None
+                width: dp(300)
+                size_hint_y: None
+                height: dp(50)
+                background_normal: ""
+                background_down: ""
+                background_color: 0, 0, 0, 0
+                color: tan
+                font_name: "fonts/HMPR.ttf"
+                on_release: root.check_answer(1)
+                
+                canvas.before:
+                    Color:
+                        rgba: spaceCadet
+                    RoundedRectangle:
+                        pos: self.pos
+                        size: self.size
+                        radius: [dp(15)]
+
+        AnchorLayout:
+            size_hint_y: 0.1
+            
+            Button:
+                id: btn3
+                text: ""
+                font_size: "16sp"
+                size_hint_x: None
+                width: dp(300)
+                size_hint_y: None
+                height: dp(50)
+                background_normal: ""
+                background_down: ""
+                background_color: 0, 0, 0, 0
+                color: tan
+                font_name: "fonts/HMPR.ttf"
+                on_release: root.check_answer(2)
+                
+                canvas.before:
+                    Color:
+                        rgba: spaceCadet
+                    RoundedRectangle:
+                        pos: self.pos
+                        size: self.size
+                        radius: [dp(15)]
+
+        AnchorLayout:
+            size_hint_y: 0.1
+            
+            Button:
+                id: btn4
+                text: ""
+                font_size: "16sp"
+                size_hint_x: None
+                width: dp(300)
+                size_hint_y: None
+                height: dp(50)
+                background_normal: ""
+                background_down: ""
+                background_color: 0, 0, 0, 0
+                color: tan
+                font_name: "fonts/HMPR.ttf"
+                on_release: root.check_answer(3)
+                
+                canvas.before:
+                    Color:
+                        rgba: spaceCadet
+                    RoundedRectangle:
+                        pos: self.pos
+                        size: self.size
+                        radius: [dp(15)]                        
+
+        Widget:
+            size_hint_y: 0.05
+        
+        # Кнопка
+        Button:
+            id: action_button
+            text: "НАЗАД"
+            font_size: "18sp"
+            size_hint_x: None
+            width: dp(180)
+            size_hint_y: None
+            height: dp(45)
+            pos_hint: {"center_x": 0.5}
+            background_normal: ""
+            background_down: ""
+            background_color: 0, 0, 0, 0
+            color: tan
+            font_name: "fonts/HMPR.ttf"
+            on_release: root.button_pressed()
+            
+            canvas.before:
+                Color:
+                    rgba: caputMortuum
+                RoundedRectangle:
+                    pos: self.pos
+                    size: self.size
+                    radius: [dp(25)]
+        
+        Widget:
+            size_hint_y: 0.02
+
+    # ========== КАРТИНКА ПОВЕРХ ВСЕГО ==========
+    # FloatLayout накладывается поверх всего, не влияя на layout
+    FloatLayout:
+        Image:
+            id: round_image
+            source: ""
+            size_hint: None, None
+            size: dp(300), dp(300)
+            pos_hint: {"center_x": 0.5, "center_y": 0.4}
+            allow_stretch: True
+            keep_ratio: True
+            opacity: 0

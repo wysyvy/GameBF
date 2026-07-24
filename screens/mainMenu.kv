@@ -1,0 +1,107 @@
+<MainMenu>:
+    name: "main"
+    BoxLayout:
+        orientation: "vertical"
+        padding: dp(40)
+        spacing: dp(15)
+
+        canvas.before:
+            Color:
+                rgba: tan 
+            Rectangle:
+                pos: self.pos
+                size: self.size
+        
+        Label:
+            text: "Game for BF"
+            font_size: "32sp"
+            size_hint_y: 0.08
+            color: coffee
+            font_name: "fonts/HMPR.ttf"
+            bold: True
+
+        Widget: 
+            size_hint_y: 0.02
+        
+        Label:
+            id: score_label
+            text: "Баллы: 0"
+            font_size: "18sp"
+            size_hint_y: 0.06
+            color: coffee
+            font_name: "fonts/HMPR.ttf"
+        
+        Widget: 
+            size_hint_y: 0.02
+
+        # Просто картинка
+        Image:
+            id: main_image
+            source: "images/menu.png"
+            size_hint: None, None
+            size: dp(300), dp(300)
+            pos_hint: {"center_x": 0.5}
+            allow_stretch: True
+            keep_ratio: True
+            opacity: 1
+
+        Widget: 
+            size_hint_y: 0.02
+
+        BoxLayout:
+            size_hint_y: None
+            height: dp(60)
+            orientation: "horizontal"
+
+            Widget:
+            Button:
+                text: "НАЧАТЬ"
+                font_size: "20sp"
+                size_hint_x: None
+                width: dp(240)
+                size_hint_y: None
+                height: dp(60)
+                background_normal: ""
+                background_down: ""
+                background_color: 0, 0, 0, 0
+                color: tan
+                font_name: "fonts/HMPR.ttf"
+                on_release: app.root.current = "rules"
+                
+                canvas.before:
+                    Color:
+                        rgba: caputMortuum
+                    RoundedRectangle:
+                        pos: self.pos
+                        size: self.size
+                        radius: [dp(40)]
+            Widget:
+
+        BoxLayout:
+            size_hint_y: None
+            height: dp(60)
+            orientation: "horizontal"
+            
+            Widget:
+            Button:
+                text: "ИГРЫ"
+                font_size: "20sp"
+                size_hint_x: None
+                width: dp(240)
+                size_hint_y: None
+                height: dp(60)
+                background_normal: ""
+                background_down: ""
+                background_color: 0, 0, 0, 0
+                color: tan
+                font_name: "fonts/HMPR.ttf"
+                on_release: app.root.current = "levels"
+                
+                canvas.before:
+                    Color:
+                        rgba: slateGray
+                    RoundedRectangle:
+                        pos: self.pos
+                        size: self.size
+                        radius: [dp(40)]
+            Widget:

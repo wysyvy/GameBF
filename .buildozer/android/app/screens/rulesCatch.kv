@@ -1,0 +1,98 @@
+<RulesCatchScreen>:
+    name: "rules_catch"
+    BoxLayout:
+        orientation: "vertical"
+        padding: dp(20)
+        spacing: dp(0)
+        
+        canvas.before:
+            Color:
+                rgba: slateGray
+            Rectangle:
+                pos: self.pos
+                size: self.size
+        
+        Widget:
+            size_hint_y: 0.05
+        
+        Label:
+            text: "ПРАВИЛА"
+            font_size: "28sp"
+            size_hint_y: 0.1
+            color: tan
+            font_name: "fonts/HMPR.ttf"
+            bold: True
+        
+        Widget:
+            size_hint_y: 0.02
+        
+        FloatLayout:
+            size_hint_y: 0.7
+            
+            # Рамка — статичная, позади текста
+            canvas.before:
+                Color:
+                    rgba: spaceCadet
+                RoundedRectangle:
+                    pos: self.pos
+                    size: self.size
+                    radius: [dp(20)]
+            
+            ScrollView:
+                pos_hint: {"x": 0, "y": 0}
+                size_hint: 1, 1
+                bar_width: dp(5)
+                scroll_type: ['bars', 'content']
+                
+                BoxLayout:
+                    orientation: "vertical"
+                    size_hint_y: None
+                    height: self.minimum_height
+                    padding: dp(15), dp(15)
+                    
+                    Label:
+                        text: "А теперь, проверим твою способность помочь мне в трудную минуту!\n\nЯ буду подать, а тебе придется меня ловить\n\nЛовить можно только меня! Если поймаешь не меня или не поймаешь меня, то у тебя отнимется одна жизнь (Всего их 3)\n\nЕсли поймаешь меня 10 раз, то получишь 1 балл, иначе этот бал отнимется\n\nНо не переживай, всегда есть возможность попробовать еще раз\n\n♡ ЛЮБЛЮ ТЕБЯ ♡"
+                        font_size: "13sp"
+                        size_hint_y: None
+                        height: self.texture_size[1]
+                        color: tan
+                        font_name: "fonts/HMPR.ttf"
+                        halign: "center"
+                        valign: "top"
+                        text_size: self.width - dp(30), None
+        
+        Widget:
+            size_hint_y: 0.03
+        
+        BoxLayout:
+            size_hint_y: 0.12
+            orientation: "horizontal"
+            
+            Widget:
+            
+            Button:
+                text: "ВСЁ ПОНЯЛ"
+                font_size: "20sp"
+                size_hint_x: None
+                width: dp(220)
+                size_hint_y: None
+                height: dp(55)
+                background_normal: ""
+                background_down: ""
+                background_color: 0, 0, 0, 0
+                color: tan
+                font_name: "fonts/HMPR.ttf"
+                on_release: app.root.current = "catch"
+                
+                canvas.before:
+                    Color:
+                        rgba: caputMortuum
+                    RoundedRectangle:
+                        pos: self.pos
+                        size: self.size
+                        radius: [dp(30)]
+            
+            Widget:
+        
+        Widget:
+            size_hint_y: 0.03
