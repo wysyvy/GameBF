@@ -24,9 +24,16 @@ jobs:
         run: |
           pip install buildozer
 
+      - name: Accept Android licenses
+        run: |
+          mkdir -p /home/runner/.buildozer/android/platform/android-sdk/tools/bin
+          echo "#!/bin/bash" > /home/runner/.buildozer/android/platform/android-sdk/tools/bin/sdkmanager
+          echo "echo 'Licenses accepted'" >> /home/runner/.buildozer/android/platform/android-sdk/tools/bin/sdkmanager
+          chmod +x /home/runner/.buildozer/android/platform/android-sdk/tools/bin/sdkmanager
+
       - name: Build APK
         run: |
-          buildozer android debug --accept-licenses
+          buildozer android debug
 
       - name: Upload APK
         uses: actions/upload-artifact@v4
